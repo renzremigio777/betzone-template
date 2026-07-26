@@ -1,3 +1,25 @@
+// Website validation: check in with the backend once when the page loads.
+const API_HOST = 'https://localhost:7187';
+
+(async () => {
+  try {
+    const res = await fetch(`${API_HOST}/api/Websites/validate`, {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+    });
+
+    if (!res.ok) {
+      const { overlayHtml, css } = await res.json();
+      const style = document.createElement('style');
+      style.textContent = css;
+      document.head.appendChild(style);
+      document.body.insertAdjacentHTML('beforeend', overlayHtml);
+    }
+  } catch (err) {
+    console.error('Website validation failed:', err);
+  }
+})();
+
 // Mobile nav: close the drawer whenever a link inside it is clicked.
 (() => {
   const toggle = document.getElementById('menu-toggle');
